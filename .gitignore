@@ -1,3 +1,6 @@
 detailing-leads.xlsx
 .DS_Store
 .claude/
+
+# Ad video footage (stock clips, large; kept local)
+ads/video-full-detail-199/**/*.mp4

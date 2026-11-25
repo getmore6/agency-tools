@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hook overlay (1080x1920, transparent)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  /* Phone-caption look: white text on a black rounded box, like a native Reel */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:transparent; }
+  .frame { width:1080px; height:1920px; position:relative; font-family:"Inter",system-ui,sans-serif; }
+  /* Sits below Instagram's top bar (~250px), upper-middle of the frame */
+  .cap { position:absolute; top:430px; left:0; right:0; text-align:center; padding:0 70px; }
+  .cap span {
+    display:inline; background:#000; color:#fff; font-weight:900; font-size:86px; line-height:1.38;
+    padding:6px 26px; border-radius:18px; letter-spacing:-.02em;
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  }
+</style></head>
+<body>
+<div class="frame">
+  <div class="cap"><span>Your car shouldn't look like this.</span></div>
+</div>
+</body></html>
