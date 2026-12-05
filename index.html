@@ -4,12 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get More6 | Free 7-Day Trial for Detailers</title>
-  <meta name="description" content="Mobile detailers: start your free 7-day trial of Get More6 by booking a free 30-minute strategy call. We run your Facebook and Instagram ads to get you more booked jobs. You only pay the ad spend.">
+  <meta name="description" content="Mobile detailers: start your free 7-day trial of Get More6 by booking a free 30-minute strategy call. We run your Facebook and Instagram ads to get you more booked jobs. Free for 7 days, then $500/month. Ad spend goes to Meta.">
+  <link rel="canonical" href="https://getmore6marketing.com/">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Social previews (Open Graph + X/Twitter). Image: approved ad ads/2-founding-offer-1080x1080.png -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Get More6">
+  <meta property="og:url" content="https://getmore6marketing.com/">
+  <meta property="og:title" content="Get More6 | More booked jobs for mobile detailers">
+  <meta property="og:description" content="Meta ads built only for detailers. Free for 7 days, then $500/month. Ad spend goes to Meta.">
+  <meta property="og:image" content="https://getmore6marketing.com/ads/2-founding-offer-1080x1080.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Get More6 ad: Ads plus a website, built to book. $500 a month.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Get More6 | More booked jobs for mobile detailers">
+  <meta name="twitter:description" content="Meta ads built only for detailers. Free for 7 days, then $500/month. Ad spend goes to Meta.">
+  <meta name="twitter:image" content="https://getmore6marketing.com/ads/2-founding-offer-1080x1080.png">
+  <meta name="twitter:image:alt" content="Get More6 ad: Ads plus a website, built to book. $500 a month.">
+
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Analytics: set the Meta Pixel and GA IDs in assets/site-config.js. Nothing loads until they're set. -->
+  <script src="assets/site-config.js" defer></script>
   <style>
     /* ---- Brand tokens: blue, black and white ---- */
     :root {
@@ -19,7 +40,9 @@
       --ink: #ffffff;
       --muted: #a3abb8;
       --line: #22262e;
-      --accent: #2f7bff;
+      --accent: #1f6aff;        /* white text on this = 4.6:1 */
+      --accent-hover: #1a5ee6;  /* white text on this = 5.5:1 */
+      --accent-glow: 31,106,255;
       --radius: 16px;
       --max: 1080px;
     }
@@ -27,39 +50,54 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; }
     h1, h2, h3 { font-family: "Archivo", system-ui, sans-serif; line-height: 1.05; letter-spacing: -.02em; }
     a { color: inherit; text-decoration: none; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
-    section { padding: 88px 0; }
+    section { padding: 88px 0; scroll-margin-top: 84px; }
     .center { text-align: center; }
     .head { max-width: 680px; margin: 0 auto 44px; text-align: center; }
     .head h2 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; }
     .head p { color: var(--muted); margin-top: 14px; font-size: 18px; }
     .logo-img { mix-blend-mode: lighten; display: block; height: auto; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    .tag.ph { border-color: #6b5a1e; color: #f3d36b; background: rgba(243,211,107,.08); }
 
     /* Header */
     header { position: sticky; top: 0; z-index: 10; background: #000; border-bottom: 1px solid var(--line); }
-    nav { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 84px; }
     nav .logo-img { height: 72px; width: auto; }
-    .btn-sm { background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 999px; transition: background .15s; }
-    .btn-sm:hover { background: #4a8dff; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:not(.btn-sm):hover { color: var(--ink); }
+    .btn-sm { background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 999px; transition: background .15s; white-space: nowrap; }
+    .btn-sm:hover { background: var(--accent-hover); }
 
     /* Big trial button */
-    .btn-trial { display: block; width: 100%; max-width: 640px; margin: 0 auto; background: var(--accent); color: #fff; border: 0; border-radius: 18px; padding: 26px 20px; cursor: pointer; text-align: center; font: inherit; box-shadow: 0 18px 50px -12px rgba(47,123,255,.6); transition: transform .15s, background .15s; }
-    .btn-trial:hover { transform: translateY(-2px); background: #4a8dff; }
+    .btn-trial { display: block; width: 100%; max-width: 640px; margin: 0 auto; background: var(--accent); color: #fff; border: 0; border-radius: 18px; padding: 24px 20px; cursor: pointer; text-align: center; font: inherit; box-shadow: 0 18px 50px -12px rgba(var(--accent-glow),.6); transition: transform .15s, background .15s; }
+    .btn-trial:hover { transform: translateY(-2px); background: var(--accent-hover); }
     .btn-trial b { display: block; font-family: "Archivo", sans-serif; font-weight: 900; font-size: clamp(20px, 3vw, 28px); text-transform: uppercase; letter-spacing: .01em; line-height: 1.15; }
-    .btn-trial small { display: block; margin-top: 6px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+    .btn-trial small { display: block; margin-top: 6px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
+
+    /* CTA + price, side by side */
+    .cta-row { display: flex; align-items: center; gap: 18px 22px; }
+    .cta-row .btn-trial { flex: 1 1 340px; margin: 0; }
+    .hero .cta-row .btn-trial b { font-size: clamp(19px, 2.1vw, 24px); }
+    .price { flex: 0 1 230px; text-align: left; border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; }
+    .price strong { display: block; font-family: "Archivo", sans-serif; font-size: 20px; line-height: 1.15; }
+    .price span { display: block; color: var(--muted); font-size: 15px; margin-top: 4px; }
 
     /* Hero */
-    .hero { position: relative; overflow: hidden; padding: 56px 0 80px; text-align: center; }
-    .hero::before { content: ""; position: absolute; left: 50%; top: -420px; width: 1100px; height: 900px; transform: translateX(-50%); background: radial-gradient(circle, rgba(47,123,255,.28), transparent 62%); pointer-events: none; }
-    .hero .wrap { position: relative; }
-    .hero .logo-img { width: 100%; max-width: 360px; margin: 0 auto 28px; }
-    .kicker { display: inline-block; font-family: "Archivo", sans-serif; font-weight: 900; font-size: clamp(30px, 5.4vw, 60px); color: var(--accent); text-transform: uppercase; letter-spacing: -.01em; line-height: 1; border-bottom: 4px solid var(--accent); padding-bottom: 4px; }
-    .hero h1 { font-size: clamp(40px, 6.6vw, 78px); font-weight: 900; max-width: 17ch; margin: 18px auto 0; }
-    .hero .sub { font-family: "Archivo", sans-serif; font-weight: 800; font-size: clamp(22px, 3.2vw, 34px); color: var(--accent); margin: 18px 0 36px; line-height: 1.15; }
-    .trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .hero { position: relative; overflow: hidden; padding: 56px 0 80px; }
+    .hero::before { content: ""; position: absolute; left: 30%; top: -420px; width: 1100px; height: 900px; transform: translateX(-50%); background: radial-gradient(circle, rgba(var(--accent-glow),.28), transparent 62%); pointer-events: none; }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: center; }
+    .kicker { display: inline-block; font-family: "Archivo", sans-serif; font-weight: 900; font-size: clamp(28px, 4.2vw, 50px); color: var(--accent); text-transform: uppercase; letter-spacing: -.01em; line-height: 1; border-bottom: 4px solid var(--accent); padding-bottom: 4px; }
+    .hero h1 { font-size: clamp(38px, 5.4vw, 68px); font-weight: 900; max-width: 16ch; margin: 18px 0 0; }
+    .hero .sub { font-family: "Archivo", sans-serif; font-weight: 800; font-size: clamp(22px, 2.8vw, 30px); color: var(--accent); margin: 18px 0 30px; line-height: 1.15; }
+    .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
     .trust span::before { content: "✓ "; color: var(--accent); }
+    .hero-media { position: relative; margin: 0; }
+    .hero-media img { display: block; width: 100%; aspect-ratio: 4 / 5; max-height: min(520px, 68vh); object-fit: cover; border-radius: 24px; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(var(--accent-glow),.55); }
+    .hero-media figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; text-align: center; }
 
     /* Steps */
     .steps-section { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -68,6 +106,39 @@
     .step i { font-style: normal; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent); font-family: "Archivo", sans-serif; font-weight: 900; font-size: 20px; margin-bottom: 16px; }
     .step h3 { font-size: 22px; margin-bottom: 8px; }
     .step p { color: var(--muted); font-size: 15px; }
+
+    /* Example ads + results */
+    .ads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ad-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .ad-card .shot { aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+    .ad-card .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ad-card h3 { font-size: 19px; }
+    .ad-card p { color: var(--muted); font-size: 14px; }
+    .ad-card.empty .shot { display: grid; place-items: center; text-align: center; padding: 24px; border: 2px dashed #3a3f49; background: transparent; color: var(--muted); font-size: 14px; }
+    .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+    .result { border: 2px dashed #3a3f49; border-radius: var(--radius); padding: 24px; }
+    .result b { display: block; font-family: "Archivo", sans-serif; font-size: 34px; color: var(--muted); margin: 10px 0 4px; }
+    .result p { color: var(--muted); font-size: 14px; }
+    .note { color: var(--muted); font-size: 14px; text-align: center; max-width: 680px; margin: 22px auto 0; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; max-width: 900px; margin: 0 auto; }
+    .photo-ph { aspect-ratio: 1; border-radius: 24px; border: 2px dashed #3a3f49; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 14px; padding: 20px; background: var(--surface); }
+    .owner-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 24px; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(var(--accent-glow),.55); }
+    .about h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin: 12px 0 6px; }
+    .about .meta { color: var(--muted); font-weight: 600; margin-bottom: 16px; }
+    .about p + p { margin-top: 12px; }
+    .about .body { color: #d5dae2; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .contact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 6px; transition: border-color .15s; word-break: break-word; }
+    a.contact:hover { border-color: var(--accent); }
+    .contact small { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .contact strong { font-size: 17px; }
+    .contact strong.email { font-size: 15px; overflow-wrap: anywhere; word-break: normal; }
+    .contact-grid { grid-template-columns: 1fr 1fr 1.25fr 1fr; }
+    .contact.empty { border-style: dashed; }
 
     /* FAQ */
     .faq { max-width: 760px; margin: 0 auto; }
@@ -78,18 +149,38 @@
     details[open] summary::after { content: "–"; }
     details p { color: var(--muted); margin-top: 12px; }
 
+    .final .cta-row { max-width: 900px; margin: 0 auto; }
+
     footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
-    footer .logo-img { width: 260px; margin: 0 auto 12px; }
+    footer .logo-img { width: 220px; margin: 0 auto 12px; }
     footer .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px; }
     footer a:hover { color: var(--ink); }
+    footer a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #3a3f49; }
 
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+      .hero-media { max-width: 420px; width: 100%; margin: 0 auto; }
+      .hero-media img { aspect-ratio: 4 / 3; }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links .hide-sm { display: none; }
+    }
     @media (max-width: 760px) {
       section { padding: 64px 0; }
       nav { height: 72px; }
-      nav .logo-img { height: 60px; }
+      nav .logo-img { height: 56px; }
       .hero { padding-top: 32px; }
-      .hero .logo-img { max-width: 260px; margin-bottom: 20px; }
-      .steps { grid-template-columns: 1fr; }
+      .steps, .ads, .results { grid-template-columns: 1fr; }
+      .ads { max-width: 380px; margin: 0 auto; }
+      .about { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+      .photo-ph, .owner-photo { max-width: 240px; margin: 0 auto; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .cta-row .btn-trial { flex: none; }
+      .price { flex: none; }
+    }
+    @media (max-width: 480px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; }
+      .btn-sm { padding: 10px 14px; font-size: 13px; }
     }
   </style>
 </head>
@@ -97,27 +188,39 @@
 
   <header>
     <nav class="wrap">
-      <a href="#"><img class="logo-img" src="assets/logo.png" alt="Get More6 Marketing" width="600" height="343"></a>
-      <a href="https://api.getmore6marketing.com/widget/booking/FtJn9i9VG3UBvapUPjxm" target="_blank" rel="noopener noreferrer" class="btn-sm">Start free trial</a>
+      <a href="#"><img class="logo-img" src="assets/logo.png" alt="Get More6 Marketing" width="600" height="356"></a>
+      <div class="nav-links">
+        <a class="hide-sm" href="#examples">Example ads</a>
+        <a class="hide-sm" href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="https://api.getmore6marketing.com/widget/booking/FtJn9i9VG3UBvapUPjxm" target="_blank" rel="noopener noreferrer" class="btn-sm" data-track="start_trial">Start free trial</a>
+      </div>
     </nav>
   </header>
 
   <main>
     <section class="hero">
       <div class="wrap">
-        <img class="logo-img" src="assets/logo.png" alt="Get More6 Marketing: more views, more leads, more growth" width="600" height="343">
-        <div class="kicker">Mobile detailers:</div>
-        <h1>Get more booked jobs from Facebook &amp; Instagram ads.</h1>
-        <p class="sub">Try it free for 7 days.</p>
-        <a href="https://api.getmore6marketing.com/widget/booking/FtJn9i9VG3UBvapUPjxm" target="_blank" rel="noopener noreferrer" class="btn-trial">
-          <b>Start your free 7-day trial</b>
-          <small>(Book your free 30-min strategy call)</small>
-        </a>
-        <div class="trust">
-          <span>Built only for detailers</span>
-          <span>You only pay the ad spend</span>
-          <span>No payment info needed</span>
+        <div>
+          <div class="kicker">Mobile detailers:</div>
+          <h1>Get more booked jobs from Facebook &amp; Instagram ads.</h1>
+          <p class="sub">Try it free for 7 days.</p>
+          <div class="cta-row" id="apply">
+            <a href="https://api.getmore6marketing.com/widget/booking/FtJn9i9VG3UBvapUPjxm" target="_blank" rel="noopener noreferrer" class="btn-trial" data-track="start_trial">
+              <b>Start your free 7-day trial</b>
+              <small>(Book your free 30-min strategy call)</small>
+            </a>
+            <p class="price"><strong>Free for 7 days, then $500/month.</strong><span>Ad spend goes to Meta.</span></p>
+          </div>
+          <div class="trust">
+            <span>Built only for detailers</span>
+            <span>No payment info needed</span>
+          </div>
         </div>
+        <figure class="hero-media">
+          <img src="assets/img/hero-foam-wash.jpg" alt="Hand wash with thick foam on an orange car" width="720" height="1280" fetchpriority="high">
+          <figcaption>A frame from our $199 Full Detail example ad</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -132,35 +235,113 @@
       </div>
     </section>
 
+    <!-- EXAMPLE ADS + RESULTS
+         The two ads below are our approved "$199 Full Detail" vertical video template (ads/video-full-detail-199/).
+         They are examples, not a client's live campaign. Replace the dashed placeholders only with real,
+         permission-approved client ads and numbers. -->
+    <section id="examples">
+      <div class="wrap">
+        <div class="head">
+          <h2>Example ads</h2>
+          <p>Short vertical videos made for Reels, Stories and Facebook. Every detailer's version gets their own name, phone number and "Book Now".</p>
+        </div>
+        <div class="ads">
+          <div class="ad-card">
+            <div class="shot"><img src="assets/img/ad-199-interior-wm.jpg" alt="Vertical ad: $199 Full Detail, limited time offer, over a brush cleaning a car vent" width="720" height="1280" loading="lazy"></div>
+            <span class="tag">Example ad</span>
+            <h3>$199 Full Detail: interior</h3>
+            <p>25-second vertical video. Opens on the offer, then shows the interior work.</p>
+          </div>
+          <div class="ad-card">
+            <div class="shot"><img src="assets/img/ad-199-exterior-wm.jpg" alt="Vertical ad: $199 Full Detail, limited time offer, over a wheel being cleaned" width="720" height="1280" loading="lazy"></div>
+            <span class="tag">Example ad</span>
+            <h3>$199 Full Detail: full walkthrough</h3>
+            <p>60-second version that walks through the interior and exterior, ending on the price.</p>
+          </div>
+          <div class="ad-card empty">
+            <div class="shot"><span><b>Placeholder</b><br>Space for a real client ad, added with their permission.</span></div>
+            <span class="tag ph">Placeholder</span>
+            <h3>Client ad (coming soon)</h3>
+            <p>We'll show a real detailer's ad here once one is approved to share.</p>
+          </div>
+        </div>
+
+        <div class="results">
+          <div class="result"><span class="tag ph">Placeholder</span><b>—</b><p>Booked jobs from ads. Real client result to be added.</p></div>
+          <div class="result"><span class="tag ph">Placeholder</span><b>—</b><p>Cost per booked call. Real client result to be added.</p></div>
+          <div class="result"><span class="tag ph">Placeholder</span><b>—</b><p>Client quote, shared with permission. To be added.</p></div>
+        </div>
+        <p class="note">These spaces are placeholders. No client results are shown yet, and we won't post numbers until a client approves them.</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="steps-section">
+      <div class="wrap">
+        <div class="about">
+          <img class="owner-photo" src="assets/img/owner.jpg" alt="Ezikeil, founder of Get More6" width="675" height="675" loading="lazy">
+          <div>
+            <span class="tag">About Get More6</span>
+            <h2>Hi, I'm Ezikeil.</h2>
+            <p class="meta">Founder of Get More6 · Based in California</p>
+            <div class="body">
+              <p>Get More6 works only with mobile detailers. We run your Facebook and Instagram ads, build you a website that books jobs, and track every call and booking so you know what's working.</p>
+              <p>I started out as a mobile detailer myself. I know what it's like to go door to door looking for clients, to have a great week followed by a dead one, and to wonder if this is ever going to work out.</p>
+              <p>So I started marketing my own detailing page. Once I saw it bring in real customers, I started doing the same thing for other detailers. That's why Get More6 exists: so you can spend your time detailing, not chasing your next job.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="faq">
       <div class="wrap">
         <div class="head"><h2>Questions</h2></div>
         <div class="faq">
           <details><summary>How do I start the free trial?</summary><p>Click "Start your free 7-day trial" to open our booking page, answer a few quick questions and pick a time for your free 30-minute strategy call. That's it. On the call we plan your ads, then your 7 free days begin when they go live.</p></details>
           <details><summary>Is the trial really free?</summary><p>Yes. Our work is free for 7 days. The only cost is your ad budget, which you pay directly to Meta (Facebook &amp; Instagram). We'll help you pick a budget that fits.</p></details>
-          <details><summary>What happens after 7 days?</summary><p>If you want to keep going, it's $500 a month, and that founding price is locked in for our first five detailers. If not, we stop. No hard feelings.</p></details>
+          <details><summary>What happens after 7 days?</summary><p>If you want to keep going, it's $500 a month, and that founding price is locked in for our first five detailers. Your ad spend still goes straight to Meta. If not, we stop. No hard feelings.</p></details>
           <details><summary>What do I get if I keep going?</summary><p>Your Meta ads keep running, plus a website built to get you booked and tracking that shows exactly which ads bring in calls and jobs.</p></details>
           <details><summary>I'm a one-person operation. Is this for me?</summary><p>Yes. You focus on detailing. We handle the ads.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="center" style="padding-top:0">
+    <section id="contact" style="padding-top:0">
       <div class="wrap">
-        <a href="https://api.getmore6marketing.com/widget/booking/FtJn9i9VG3UBvapUPjxm" target="_blank" rel="noopener noreferrer" class="btn-trial">
-          <b>Start your free 7-day trial</b>
-          <small>(Book your free 30-min strategy call)</small>
-        </a>
+        <div class="head"><h2>Talk to us</h2><p>Pick whatever's easiest. The fastest way to get started is to book your free call.</p></div>
+        <div class="contact-grid">
+          <a class="contact" href="https://api.getmore6marketing.com/widget/booking/FtJn9i9VG3UBvapUPjxm" target="_blank" rel="noopener noreferrer" data-track="start_trial"><small>Book a call</small><strong>Free 30-min strategy call</strong></a>
+          <a class="contact" href="https://www.instagram.com/gettmore6/" target="_blank" rel="noopener" data-track="contact_instagram"><small>Instagram DM</small><strong>@gettmore6</strong></a>
+          <a class="contact" href="mailto:getmore6marketing@gmail.com" data-track="contact_email"><small>Email</small><strong class="email">getmore6marketing@gmail.com</strong></a>
+          <!-- PLACEHOLDER: when you have a business phone, replace this <div> with:
+               <a class="contact" href="tel:+1XXXXXXXXXX" data-track="contact_phone"><small>Call or text</small><strong>(XXX) XXX-XXXX</strong></a> -->
+          <div class="contact empty"><small>Call or text</small><strong>[Phone number]</strong><span class="tag ph" style="align-self:flex-start">Placeholder</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta-row">
+          <a href="https://api.getmore6marketing.com/widget/booking/FtJn9i9VG3UBvapUPjxm" target="_blank" rel="noopener noreferrer" class="btn-trial" data-track="start_trial">
+            <b>Start your free 7-day trial</b>
+            <small>(Book your free 30-min strategy call)</small>
+          </a>
+          <p class="price"><strong>Free for 7 days, then $500/month.</strong><span>Ad spend goes to Meta.</span></p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <img class="logo-img" src="assets/logo.png" alt="Get More6 Marketing" width="600" height="343" loading="lazy">
+      <img class="logo-img" src="assets/logo.png" alt="Get More6 Marketing" width="600" height="356" loading="lazy">
       <div class="links">
         <a href="mailto:getmore6marketing@gmail.com">getmore6marketing@gmail.com</a>
         <a href="https://www.instagram.com/gettmore6/" target="_blank" rel="noopener">@gettmore6 on Instagram</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
       </div>
       <span>© <span id="year"></span> Get More6. Marketing for detailers.</span>
     </div>
@@ -168,7 +349,6 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-
   </script>
 </body>
 </html>
