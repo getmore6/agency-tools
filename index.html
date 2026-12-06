@@ -81,23 +81,20 @@
     /* CTA + price, side by side */
     .cta-row { display: flex; align-items: center; gap: 18px 22px; }
     .cta-row .btn-trial { flex: 1 1 340px; margin: 0; }
-    .hero .cta-row .btn-trial b { font-size: clamp(19px, 2.1vw, 24px); }
+    .hero .cta-row { max-width: 900px; margin: 0 auto; }
     .price { flex: 0 1 230px; text-align: left; border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; }
     .price strong { display: block; font-family: "Archivo", sans-serif; font-size: 20px; line-height: 1.15; }
     .price span { display: block; color: var(--muted); font-size: 15px; margin-top: 4px; }
 
     /* Hero */
-    .hero { position: relative; overflow: hidden; padding: 56px 0 80px; }
-    .hero::before { content: ""; position: absolute; left: 30%; top: -420px; width: 1100px; height: 900px; transform: translateX(-50%); background: radial-gradient(circle, rgba(var(--accent-glow),.28), transparent 62%); pointer-events: none; }
-    .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: center; }
+    .hero { position: relative; overflow: hidden; padding: 64px 0 80px; text-align: center; }
+    .hero::before { content: ""; position: absolute; left: 50%; top: -420px; width: 1100px; height: 900px; transform: translateX(-50%); background: radial-gradient(circle, rgba(var(--accent-glow),.28), transparent 62%); pointer-events: none; }
+    .hero .wrap { position: relative; }
     .kicker { display: inline-block; font-family: "Archivo", sans-serif; font-weight: 900; font-size: clamp(28px, 4.2vw, 50px); color: var(--accent); text-transform: uppercase; letter-spacing: -.01em; line-height: 1; border-bottom: 4px solid var(--accent); padding-bottom: 4px; }
-    .hero h1 { font-size: clamp(38px, 5.4vw, 68px); font-weight: 900; max-width: 16ch; margin: 18px 0 0; }
+    .hero h1 { font-size: clamp(38px, 5.4vw, 68px); font-weight: 900; max-width: 17ch; margin: 18px auto 0; }
     .hero .sub { font-family: "Archivo", sans-serif; font-weight: 800; font-size: clamp(22px, 2.8vw, 30px); color: var(--accent); margin: 18px 0 30px; line-height: 1.15; }
-    .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
     .trust span::before { content: "✓ "; color: var(--accent); }
-    .hero-media { position: relative; margin: 0; }
-    .hero-media img { display: block; width: 100%; aspect-ratio: 4 / 5; max-height: min(520px, 68vh); object-fit: cover; border-radius: 24px; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(var(--accent-glow),.55); }
-    .hero-media figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; text-align: center; }
 
     /* Steps */
     .steps-section { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -107,10 +104,12 @@
     .step h3 { font-size: 22px; margin-bottom: 8px; }
     .step p { color: var(--muted); font-size: 15px; }
 
-    /* Client testimonial */
-    .testimonial { max-width: 680px; margin: 0 auto; text-align: center; background: var(--surface); border: 2px dashed #3a3f49; border-radius: var(--radius); padding: 40px 24px; }
-    .testimonial .quote { font-family: "Archivo", sans-serif; font-weight: 800; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; margin: 16px 0 10px; }
-    .testimonial .who { color: var(--muted); font-size: 15px; }
+    /* Client results (coming soon) */
+    .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .result { background: var(--surface); border: 2px dashed #3a3f49; border-radius: var(--radius); padding: 24px; text-align: center; }
+    .result b { display: block; font-family: "Archivo", sans-serif; font-size: 34px; color: var(--muted); margin: 12px 0 6px; }
+    .result h3 { font-size: 19px; margin-bottom: 6px; }
+    .result p { color: var(--muted); font-size: 14px; }
 
     /* About */
     .about { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; max-width: 900px; margin: 0 auto; }
@@ -150,10 +149,7 @@
     footer a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #3a3f49; }
 
     @media (max-width: 900px) {
-      .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
-      .hero-media { max-width: 420px; width: 100%; margin: 0 auto; }
-      .hero-media img { aspect-ratio: 4 / 3; }
-      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+          .contact-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links .hide-sm { display: none; }
     }
     @media (max-width: 760px) {
@@ -161,7 +157,7 @@
       nav { height: 72px; }
       nav .logo-img { height: 56px; }
       .hero { padding-top: 32px; }
-      .steps { grid-template-columns: 1fr; }
+      .steps, .results { grid-template-columns: 1fr; }
       .about { grid-template-columns: 1fr; text-align: center; gap: 24px; }
       .photo-ph, .owner-photo { max-width: 240px; margin: 0 auto; }
       .cta-row { flex-direction: column; align-items: stretch; }
@@ -181,7 +177,7 @@
     <nav class="wrap">
       <a href="#"><img class="logo-img" src="assets/logo.png" alt="Get More6 Marketing" width="600" height="356"></a>
       <div class="nav-links">
-        <a class="hide-sm" href="#testimonials">Testimonials</a>
+        <a class="hide-sm" href="#results">Results</a>
         <a class="hide-sm" href="#about">About</a>
         <a href="#contact">Contact</a>
         <a href="https://api.getmore6marketing.com/widget/booking/FtJn9i9VG3UBvapUPjxm" target="_blank" rel="noopener noreferrer" class="btn-sm" data-track="start_trial">Start free trial</a>
@@ -208,10 +204,6 @@
             <span>No payment info needed</span>
           </div>
         </div>
-        <figure class="hero-media">
-          <img src="assets/img/hero-foam-wash.jpg" alt="Hand wash with thick foam on an orange car" width="720" height="1280" fetchpriority="high">
-          <figcaption>Foam hand wash</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -226,14 +218,14 @@
       </div>
     </section>
 
-    <!-- CLIENT TESTIMONIAL: replace the "coming soon" card with a real client quote (name, business, city), shared with their permission. -->
-    <section id="testimonials">
+    <!-- CLIENT RESULTS: replace each "coming soon" card only with real numbers / quotes a client has approved sharing. -->
+    <section id="results">
       <div class="wrap">
-        <div class="head"><h2>Client testimonials</h2></div>
-        <div class="testimonial">
-          <span class="tag">Coming soon</span>
-          <p class="quote">Our first client stories are on the way.</p>
-          <p class="who">We'll share real results here once our detailers approve them.</p>
+        <div class="head"><h2>Client results</h2><p>We'll share real numbers and quotes here once our detailers approve them.</p></div>
+        <div class="results">
+          <div class="result"><span class="tag">Coming soon</span><b>—</b><h3>Booked jobs from ads</h3><p>Client results to be added.</p></div>
+          <div class="result"><span class="tag">Coming soon</span><b>—</b><h3>Cost per booked call</h3><p>Client results to be added.</p></div>
+          <div class="result"><span class="tag">Coming soon</span><b>“ ”</b><h3>Client quotes</h3><p>Client quotes to be added.</p></div>
         </div>
       </div>
     </section>
