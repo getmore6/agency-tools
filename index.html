@@ -107,19 +107,10 @@
     .step h3 { font-size: 22px; margin-bottom: 8px; }
     .step p { color: var(--muted); font-size: 15px; }
 
-    /* Example ads + results */
-    .ads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .ad-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .ad-card .shot { aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
-    .ad-card .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ad-card h3 { font-size: 19px; }
-    .ad-card p { color: var(--muted); font-size: 14px; }
-    .ad-card.empty .shot { display: grid; place-items: center; text-align: center; padding: 24px; border: 2px dashed #3a3f49; background: transparent; color: var(--muted); font-size: 14px; }
-    .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
-    .result { border: 2px dashed #3a3f49; border-radius: var(--radius); padding: 24px; }
-    .result b { display: block; font-family: "Archivo", sans-serif; font-size: 34px; color: var(--muted); margin: 10px 0 4px; }
-    .result p { color: var(--muted); font-size: 14px; }
-    .note { color: var(--muted); font-size: 14px; text-align: center; max-width: 680px; margin: 22px auto 0; }
+    /* Client testimonial */
+    .testimonial { max-width: 680px; margin: 0 auto; text-align: center; background: var(--surface); border: 2px dashed #3a3f49; border-radius: var(--radius); padding: 40px 24px; }
+    .testimonial .quote { font-family: "Archivo", sans-serif; font-weight: 800; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; margin: 16px 0 10px; }
+    .testimonial .who { color: var(--muted); font-size: 15px; }
 
     /* About */
     .about { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; max-width: 900px; margin: 0 auto; }
@@ -170,8 +161,7 @@
       nav { height: 72px; }
       nav .logo-img { height: 56px; }
       .hero { padding-top: 32px; }
-      .steps, .ads, .results { grid-template-columns: 1fr; }
-      .ads { max-width: 380px; margin: 0 auto; }
+      .steps { grid-template-columns: 1fr; }
       .about { grid-template-columns: 1fr; text-align: center; gap: 24px; }
       .photo-ph, .owner-photo { max-width: 240px; margin: 0 auto; }
       .cta-row { flex-direction: column; align-items: stretch; }
@@ -191,7 +181,7 @@
     <nav class="wrap">
       <a href="#"><img class="logo-img" src="assets/logo.png" alt="Get More6 Marketing" width="600" height="356"></a>
       <div class="nav-links">
-        <a class="hide-sm" href="#examples">Example ads</a>
+        <a class="hide-sm" href="#testimonials">Testimonials</a>
         <a class="hide-sm" href="#about">About</a>
         <a href="#contact">Contact</a>
         <a href="https://api.getmore6marketing.com/widget/booking/FtJn9i9VG3UBvapUPjxm" target="_blank" rel="noopener noreferrer" class="btn-sm" data-track="start_trial">Start free trial</a>
@@ -220,7 +210,7 @@
         </div>
         <figure class="hero-media">
           <img src="assets/img/hero-foam-wash.jpg" alt="Hand wash with thick foam on an orange car" width="720" height="1280" fetchpriority="high">
-          <figcaption>A frame from our $199 Full Detail example ad</figcaption>
+          <figcaption>Foam hand wash</figcaption>
         </figure>
       </div>
     </section>
@@ -236,43 +226,15 @@
       </div>
     </section>
 
-    <!-- EXAMPLE ADS + RESULTS
-         The two ads below are our approved "$199 Full Detail" vertical video template (ads/video-full-detail-199/).
-         They are examples, not a client's live campaign. Replace the dashed placeholders only with real,
-         permission-approved client ads and numbers. -->
-    <section id="examples">
+    <!-- CLIENT TESTIMONIAL: replace the "coming soon" card with a real client quote (name, business, city), shared with their permission. -->
+    <section id="testimonials">
       <div class="wrap">
-        <div class="head">
-          <h2>Example ads</h2>
-          <p>Short vertical videos made for Reels, Stories and Facebook. Every detailer's version gets their own name, phone number and "Book Now".</p>
+        <div class="head"><h2>Client testimonials</h2></div>
+        <div class="testimonial">
+          <span class="tag">Coming soon</span>
+          <p class="quote">Our first client stories are on the way.</p>
+          <p class="who">We'll share real results here once our detailers approve them.</p>
         </div>
-        <div class="ads">
-          <div class="ad-card">
-            <div class="shot"><img src="assets/img/ad-199-interior-wm.jpg" alt="Vertical ad: $199 Full Detail, limited time offer, over a brush cleaning a car vent" width="720" height="1280" loading="lazy"></div>
-            <span class="tag">Example ad</span>
-            <h3>$199 Full Detail: interior</h3>
-            <p>25-second vertical video. Opens on the offer, then shows the interior work.</p>
-          </div>
-          <div class="ad-card">
-            <div class="shot"><img src="assets/img/ad-199-exterior-wm.jpg" alt="Vertical ad: $199 Full Detail, limited time offer, over a wheel being cleaned" width="720" height="1280" loading="lazy"></div>
-            <span class="tag">Example ad</span>
-            <h3>$199 Full Detail: full walkthrough</h3>
-            <p>60-second version that walks through the interior and exterior, ending on the price.</p>
-          </div>
-          <div class="ad-card empty">
-            <div class="shot"><span><b>Placeholder</b><br>Space for a real client ad, added with their permission.</span></div>
-            <span class="tag ph">Placeholder</span>
-            <h3>Client ad (coming soon)</h3>
-            <p>We'll show a real detailer's ad here once one is approved to share.</p>
-          </div>
-        </div>
-
-        <div class="results">
-          <div class="result"><span class="tag ph">Placeholder</span><b>—</b><p>Booked jobs from ads. Real client result to be added.</p></div>
-          <div class="result"><span class="tag ph">Placeholder</span><b>—</b><p>Cost per booked call. Real client result to be added.</p></div>
-          <div class="result"><span class="tag ph">Placeholder</span><b>—</b><p>Client quote, shared with permission. To be added.</p></div>
-        </div>
-        <p class="note">These spaces are placeholders. No client results are shown yet, and we won't post numbers until a client approves them.</p>
       </div>
     </section>
 
