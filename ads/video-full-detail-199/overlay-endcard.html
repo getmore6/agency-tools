@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>End card overlay (1080x1920, transparent)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:transparent; }
+  .frame { width:1080px; height:1920px; position:relative; font-family:"Inter",system-ui,sans-serif; color:#fff; }
+  /* Darkens only the top two-thirds so the text reads over any footage.
+     The bottom third (y 1280-1920) stays fully clear for name, phone, Book Now. */
+  .scrim { position:absolute; left:0; right:0; top:0; height:1280px;
+    background:linear-gradient(to bottom, rgba(0,0,0,.70) 0%, rgba(0,0,0,.62) 78%, rgba(0,0,0,0) 100%); }
+  .card { position:absolute; top:250px; left:80px; right:80px; }
+  .label { font-size:34px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; opacity:.85; }
+  h1 { font-size:124px; font-weight:900; line-height:1; letter-spacing:-.035em; margin-top:14px; }
+  h1 b { color:#ffd23f; }
+  ul { list-style:none; margin-top:48px; display:grid; gap:20px; }
+  li { display:flex; align-items:center; gap:24px; font-size:48px; font-weight:800; letter-spacing:-.01em;
+       text-shadow:0 2px 10px rgba(0,0,0,.5); }
+  li::before { content:""; flex:none; width:52px; height:52px; border-radius:50%;
+    background:#22c55e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/32px no-repeat; }
+</style></head>
+<body>
+<div class="frame">
+  <div class="scrim"></div>
+  <div class="card">
+    <p class="label">We come to you</p>
+    <h1>Full Detail <b>$199</b></h1>
+    <ul>
+      <li>Hand Wash</li>
+      <li>Vacuum</li>
+      <li>Full Interior Wipe Down</li>
+      <li>Steam Cleaning</li>
+      <li>Seat Shampoo + Extraction</li>
+      <li>Shine</li>
+    </ul>
+  </div>
+</div>
+</body></html>
